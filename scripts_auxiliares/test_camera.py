@@ -1,7 +1,7 @@
 """Testa o HandLandmarkExtractor com a câmara. Sair: tecla q."""
 import cv2
 
-from hand_landmark_extractor import HandLandmarkExtractor
+from scripts_auxiliares.hand_landmark_extractor import HandLandmarkExtractor
 
 
 def main():
