@@ -1,23 +1,43 @@
 # Como executar
 
-O Kivy 2.3.2 suporta Python 3.8 a 3.14. Usa Python 3.14; Python 3.15 não é suportado.
-
-Instala as dependências necessárias para o servidor e a aplicação:
+Usa Python 3.14 (Python 3.15 não é suportado). Na raiz do projeto, cria o
+ambiente virtual se ainda não existir:
 
 ```powershell
-py -3.14 -m pip install Flask joblib numpy scikit-learn opencv-python mediapipe kivy
+py -3.14 -m venv .venv
 ```
 
-Abre dois terminais na pasta do projeto.
-
-**Terminal 1 — iniciar o servidor:**
+Instala as dependências usando diretamente o Python do ambiente virtual:
 
 ```powershell
-py -3.14 api.py
+.\.venv\Scripts\python.exe -m pip install Flask joblib numpy scikit-learn opencv-python mediapipe kivy
+```
+
+Abre dois terminais na pasta do projeto. Os comandos seguintes também usam
+diretamente o Python da `.venv`, para garantir que usam as dependências
+instaladas acima.
+
+**Terminal 1 — iniciar a API:**
+
+```powershell
+.\.venv\Scripts\python.exe api.py
+```
+
+A API usa o ficheiro `modelo_svm_rbf.pkl` na raiz do projeto e fica disponível
+apenas neste computador, em `http://127.0.0.1:5000`. Opcionalmente, confirma que
+está pronta no segundo terminal:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:5000/health
 ```
 
 **Terminal 2 — abrir a aplicação:**
 
 ```powershell
-py -3.14 app.py
+.\.venv\Scripts\python.exe app.py
 ```
+
+A aplicação precisa de uma câmara acessível (índice 0). Na primeira execução,
+descarrega automaticamente o modelo do MediaPipe para
+`scripts_auxiliares/hand_landmarker.task`, por isso precisa de acesso à internet
+e permissão para escrever nessa pasta.
